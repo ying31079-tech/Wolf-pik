@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Снежный пик</title></head>
+<body style="background:#0b0716;color:#ecdfff;font:20px serif;text-align:center;padding-top:40vh"><p id="s">Загрузка игры…</p>
+<script>
+Promise.all(['part1.txt','part2.txt'].map(function(f){return fetch(f).then(function(r){if(!r.ok)throw new Error(f);return r.arrayBuffer()})}))
+.then(function(p){return new Blob(p).text()})
+.then(function(h){document.open();document.write(h);document.close()})
+.catch(function(e){document.getElementById('s').textContent='Не загрузился файл: '+e.message});
+</script></body></html>
